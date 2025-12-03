@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Radial Share Menu</title>
+<style>
+    body{
+        background:#000;
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin:0;
+    }
+
+    .container{
+        position:relative;
+        width:260px;
+        height:260px;
+    }
+
+    /* دایره پشتی */
+    .circle{
+        position:absolute;
+        inset:0;
+        background:#b8ecff;
+        border-radius:50%;
+        transform:scale(0);
+        transition:0.4s ease;
+        overflow:hidden;
+    }
+
+    /* تقسیم‌بندی چهار‌تایی */
+    .slice{
+        position:absolute;
+        width:50%;
+        height:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:48px;
+    }
+
+    .slice:nth-child(1){ top:0; left:0; }
+    .slice:nth-child(2){ top:0; right:0; }
+    .slice:nth-child(3){ bottom:0; left:0; }
+    .slice:nth-child(4){ bottom:0; right:0; }
+
+    /* جداکننده‌های مشکی */
+    .line-v, .line-h{
+        position:absolute;
+        background:#000;
+        opacity:0.6;
+    }
+    .line-v{
+        width:6px;
+        height:100%;
+        left:50%;
+        transform:translateX(-50%);
+    }
+    .line-h{
+        height:6px;
+        width:100%;
+        top:50%;
+        transform:translateY(-50%);
+    }
+
+    /* دکمه وسط */
+    .center-btn{
+        position:absolute;
+        width:86px;
+        height:86px;
+        border-radius:50%;
+        background:white;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        left:50%;
+        top:50%;
+        transform:translate(-50%, -50%);
+        transition:0.3s;
+        z-index:10;
+    }
+    .center-btn:hover{
+        transform:translate(-50%, -50%) scale(1.1);
+    }
+
+    /* آیکون شبکه‌ها */
+    .social-icon{
+        width:55px;
+        height:55px;
+    }
+
+    /* حالت فعال */
+    .container.active .circle{
+        transform:scale(1);
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="menu">
+    
+    <!-- دایره اصلی -->
+    <div class="circle">
+        <div class="slice">
+            <img src="https://png.pngtree.com/png-clipart/20221018/ourmid/pngtree-instagram-icon-3d-stereo-png-image_6306118.png" class="social-icon">
+        </div>
+        <div class="slice">
+            <img src="https://download.logo.wine/logo/Telegram_(software)/Telegram_(software)-Logo.wine.png" class="social-icon">
+        </div>
+        <div class="slice">
+            <img src="https://1000logos.net/wp-content/uploads/2021/05/GitHub-logo.png" class="social-icon">
+        </div>
+        <div class="slice">
+            <img src="https://www.pngplay.com/wp-content/uploads/8/Whatsapp-Download-Free-PNG.png" class="social-icon">
+        </div>
+
+        <div class="line-v"></div>
+        <div class="line-h"></div>
+    </div>
+
+    <!-- دکمه مرکزی -->
+    <div class="center-btn" id="btn">
+        <svg width="40" height="40" viewBox="0 0 24 24" stroke="#000" fill="none" stroke-width="2">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="M8.59 13.51L15.42 17.49"></path>
+            <path d="M15.41 6.51L8.59 10.49"></path>
+        </svg>
+    </div>
+</div>
+
+<script>
+    const menu = document.getElementById("menu");
+    const btn  = document.getElementById("btn");
+
+    btn.addEventListener("click", () => {
+        menu.classList.toggle("active");
+    });
+</script>
+
+</body>
+</html>
